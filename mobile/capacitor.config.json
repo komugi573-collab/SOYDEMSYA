@@ -1,0 +1,15 @@
+{
+  "appId": "ru.soydemsya.app",
+  "appName": "Сойдёмся",
+  "webDir": "www",
+  "server": {
+    "url": "https://soydemsya-production.up.railway.app",
+    "cleartext": false,
+    "errorPath": "offline.html"
+  },
+  "android": {
+    "allowMixedContent": false,
+    "webContentsDebuggingEnabled": false,
+    "backgroundColor": "#0a0d13"
+  }
+}
