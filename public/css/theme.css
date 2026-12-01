@@ -1,0 +1,132 @@
+/* ==========================================================================
+   Сойдёмся — цветовые темы
+   Тема задаётся атрибутом data-theme на <html>. «system» разрешается скриптом в dark/light.
+   ========================================================================== */
+
+@font-face { font-family: 'Inter'; font-weight: 400; font-style: normal; font-display: swap; src: url('/fonts/Inter-Regular.woff') format('woff'); }
+@font-face { font-family: 'Inter'; font-weight: 500; font-style: normal; font-display: swap; src: url('/fonts/Inter-Medium.woff') format('woff'); }
+@font-face { font-family: 'Inter'; font-weight: 600; font-style: normal; font-display: swap; src: url('/fonts/Inter-SemiBold.woff') format('woff'); }
+@font-face { font-family: 'Inter'; font-weight: 700; font-style: normal; font-display: swap; src: url('/fonts/Inter-Bold.woff') format('woff'); }
+
+:root {
+  --font: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;
+  --r-xs: 6px; --r-sm: 10px; --r-md: 14px; --r-lg: 18px; --r-pill: 999px;
+  --ease: cubic-bezier(.22, .8, .24, 1);
+  --ease-spring: cubic-bezier(.34, 1.56, .64, 1);
+  --dur: .22s;
+  --nav-h: 60px;
+  --sat: env(safe-area-inset-top, 0px);
+  --sab: env(safe-area-inset-bottom, 0px);
+  --sal: env(safe-area-inset-left, 0px);
+  --sar: env(safe-area-inset-right, 0px);
+
+  --success: #3ddc84; --warning: #f5b942; --danger: #ff6b6b; --info: #5aa9ff;
+  --success-soft: rgba(61, 220, 132, .14); --warning-soft: rgba(245, 185, 66, .15); --danger-soft: rgba(255, 107, 107, .14); --info-soft: rgba(90, 169, 255, .14);
+}
+
+/* ---- Глубокая тёмная (по умолчанию) ---- */
+:root, :root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #0a0d13; --surface: #121722; --surface-2: #1a2130; --surface-3: #232c3f; --overlay: rgba(4, 6, 10, .62);
+  --line: rgba(255, 255, 255, .075); --line-strong: rgba(255, 255, 255, .14);
+  --text: #eef1f7; --text-2: #c3cada; --muted: #8e99b0; --faint: #5c677f;
+  --accent: #c6f432; --accent-ink: #11160a; --accent-2: #7ae7c7; --accent-soft: rgba(198, 244, 50, .13); --accent-line: rgba(198, 244, 50, .42);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, .35); --shadow: 0 6px 20px -6px rgba(0, 0, 0, .55); --shadow-lg: 0 18px 50px -12px rgba(0, 0, 0, .7);
+  --glass: rgba(14, 18, 28, .82);
+  --fab-glow: rgba(198, 244, 50, .35);
+}
+
+/* ---- AMOLED ---- */
+:root[data-theme='amoled'] {
+  color-scheme: dark;
+  --bg: #000; --surface: #08090c; --surface-2: #101217; --surface-3: #191c24; --overlay: rgba(0, 0, 0, .7);
+  --line: rgba(255, 255, 255, .08); --line-strong: rgba(255, 255, 255, .16);
+  --text: #f3f5f9; --text-2: #c9cedb; --muted: #8b93a6; --faint: #566074;
+  --accent: #7cf5c3; --accent-ink: #03140d; --accent-2: #c6f432; --accent-soft: rgba(124, 245, 195, .13); --accent-line: rgba(124, 245, 195, .42);
+  --shadow-sm: none; --shadow: 0 0 0 1px rgba(255, 255, 255, .04); --shadow-lg: 0 18px 50px -12px rgba(0, 0, 0, .9);
+  --glass: rgba(0, 0, 0, .86);
+  --fab-glow: rgba(124, 245, 195, .3);
+}
+
+/* ---- Светлая ---- */
+:root[data-theme='light'] {
+  color-scheme: light;
+  --bg: #f2f4f8; --surface: #ffffff; --surface-2: #eef1f6; --surface-3: #e2e7ef; --overlay: rgba(16, 22, 34, .42);
+  --line: rgba(16, 24, 40, .09); --line-strong: rgba(16, 24, 40, .18);
+  --text: #121722; --text-2: #3a4458; --muted: #66718a; --faint: #98a2b6;
+  --accent: #3f7d00; --accent-ink: #ffffff; --accent-2: #0f9d7a; --accent-soft: rgba(63, 125, 0, .1); --accent-line: rgba(63, 125, 0, .4);
+  --shadow-sm: 0 1px 2px rgba(16, 24, 40, .06); --shadow: 0 6px 20px -8px rgba(16, 24, 40, .18); --shadow-lg: 0 18px 50px -14px rgba(16, 24, 40, .3);
+  --glass: rgba(255, 255, 255, .86);
+  --fab-glow: rgba(63, 125, 0, .3);
+  --success: #12a150; --warning: #b7791f; --danger: #d6455d; --info: #2b72d8;
+  --success-soft: rgba(18, 161, 80, .12); --warning-soft: rgba(183, 121, 31, .13); --danger-soft: rgba(214, 69, 93, .11); --info-soft: rgba(43, 114, 216, .11);
+}
+
+/* ---- Графитовая ---- */
+:root[data-theme='graphite'] {
+  color-scheme: dark;
+  --bg: #16171a; --surface: #1f2125; --surface-2: #292c32; --surface-3: #343842; --overlay: rgba(8, 8, 10, .66);
+  --line: rgba(255, 255, 255, .08); --line-strong: rgba(255, 255, 255, .15);
+  --text: #eeeef1; --text-2: #c7c8cf; --muted: #9193a0; --faint: #62646f;
+  --accent: #ff9b3d; --accent-ink: #1b1104; --accent-2: #ffd27a; --accent-soft: rgba(255, 155, 61, .14); --accent-line: rgba(255, 155, 61, .45);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, .4); --shadow: 0 6px 20px -6px rgba(0, 0, 0, .55); --shadow-lg: 0 18px 50px -12px rgba(0, 0, 0, .7);
+  --glass: rgba(26, 27, 31, .84);
+  --fab-glow: rgba(255, 155, 61, .32);
+}
+
+/* ---- Океаническая ---- */
+:root[data-theme='ocean'] {
+  color-scheme: dark;
+  --bg: #06121e; --surface: #0c1f33; --surface-2: #122c47; --surface-3: #1a3d5f; --overlay: rgba(2, 8, 16, .66);
+  --line: rgba(150, 210, 255, .1); --line-strong: rgba(150, 210, 255, .2);
+  --text: #e8f3fb; --text-2: #b9d2e6; --muted: #7f9fba; --faint: #50708c;
+  --accent: #3cc3f7; --accent-ink: #03141f; --accent-2: #6ef0d0; --accent-soft: rgba(60, 195, 247, .14); --accent-line: rgba(60, 195, 247, .45);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, .35); --shadow: 0 6px 20px -6px rgba(0, 10, 25, .6); --shadow-lg: 0 18px 50px -12px rgba(0, 10, 25, .75);
+  --glass: rgba(8, 24, 40, .84);
+  --fab-glow: rgba(60, 195, 247, .35);
+}
+
+/* ---- Изумрудная ---- */
+:root[data-theme='emerald'] {
+  color-scheme: dark;
+  --bg: #07130e; --surface: #0e211a; --surface-2: #153027; --surface-3: #1e4236; --overlay: rgba(2, 10, 6, .66);
+  --line: rgba(150, 255, 210, .09); --line-strong: rgba(150, 255, 210, .19);
+  --text: #e9f7f0; --text-2: #bcd9ca; --muted: #83a898; --faint: #53745f;
+  --accent: #2fe3a0; --accent-ink: #03150d; --accent-2: #d6f56a; --accent-soft: rgba(47, 227, 160, .13); --accent-line: rgba(47, 227, 160, .42);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, .35); --shadow: 0 6px 20px -6px rgba(0, 12, 6, .6); --shadow-lg: 0 18px 50px -12px rgba(0, 12, 6, .75);
+  --glass: rgba(10, 26, 20, .84);
+  --fab-glow: rgba(47, 227, 160, .33);
+}
+
+/* ---- Фиолетовая ---- */
+:root[data-theme='violet'] {
+  color-scheme: dark;
+  --bg: #0f0b1d; --surface: #181230; --surface-2: #231a44; --surface-3: #30245c; --overlay: rgba(6, 3, 14, .68);
+  --line: rgba(200, 180, 255, .1); --line-strong: rgba(200, 180, 255, .2);
+  --text: #f0ecfa; --text-2: #cbc3e6; --muted: #9a90bd; --faint: #675d8a;
+  --accent: #b39bff; --accent-ink: #130a2e; --accent-2: #ff9fd0; --accent-soft: rgba(179, 155, 255, .15); --accent-line: rgba(179, 155, 255, .46);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, .4); --shadow: 0 6px 20px -6px rgba(8, 2, 24, .65); --shadow-lg: 0 18px 50px -12px rgba(8, 2, 24, .8);
+  --glass: rgba(20, 14, 40, .84);
+  --fab-glow: rgba(179, 155, 255, .38);
+}
+
+/* Плавная смена темы: класс добавляется скриптом на 400 мс */
+html.theme-anim, html.theme-anim *, html.theme-anim *::before, html.theme-anim *::after {
+  transition: background-color .35s ease, border-color .35s ease, color .3s ease, fill .3s ease, stroke .3s ease, box-shadow .35s ease !important;
+}
+
+/* ---- Размер текста ---- */
+html { font-size: 15px; }
+html[data-text='s'] { font-size: 13.5px; }
+html[data-text='l'] { font-size: 16.5px; }
+html[data-text='xl'] { font-size: 18px; }
+
+/* ---- Анимации: reduced / off / энергосбережение ---- */
+html[data-anim='reduced'] { --dur: .12s; }
+html[data-anim='off'] *, html[data-anim='off'] *::before, html[data-anim='off'] *::after,
+html[data-anim='reduced'] .sk::after, html[data-power='1'] .sk::after {
+  animation-duration: .001ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important;
+}
+html[data-anim='reduced'] .rise, html[data-anim='reduced'] .view-enter { animation: none !important; }
+html[data-power='1'] { --shadow: none; --shadow-lg: 0 0 0 1px var(--line-strong); --glass: var(--surface); }
+html[data-power='1'] * { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
