@@ -1,4 +1,4 @@
-name: Build EXCUSE APK
+name: Build LUNAR_PROTOCOL APK
 on:
   push:
     branches: [main]
@@ -34,11 +34,11 @@ jobs:
           zip -j build/base.apk build/dex/*.dex
           "$TOOLS/zipalign" -f -p 4 build/base.apk build/aligned.apk
           keytool -genkeypair -keystore build/debug.keystore -storepass android -keypass android -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
-          "$TOOLS/apksigner" sign --ks build/debug.keystore --ks-key-alias androiddebugkey --ks-pass pass:android --key-pass pass:android --out EXCUSE_1.0.apk build/aligned.apk
-          "$TOOLS/apksigner" verify --verbose EXCUSE_1.0.apk
-          unzip -l EXCUSE_1.0.apk
+          "$TOOLS/apksigner" sign --ks build/debug.keystore --ks-key-alias androiddebugkey --ks-pass pass:android --key-pass pass:android --out LUNAR_PROTOCOL_1.0.apk build/aligned.apk
+          "$TOOLS/apksigner" verify --verbose LUNAR_PROTOCOL_1.0.apk
+          unzip -l LUNAR_PROTOCOL_1.0.apk
       - uses: actions/upload-artifact@v4
         with:
-          name: EXCUSE_1.0
-          path: EXCUSE_1.0.apk
+          name: LUNAR_PROTOCOL_1.0
+          path: LUNAR_PROTOCOL_1.0.apk
           if-no-files-found: error
